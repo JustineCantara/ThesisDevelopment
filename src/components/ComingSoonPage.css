@@ -1,0 +1,36 @@
+.coming-soon {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.coming-soon h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.coming-soon p {
+  font-size: 16px;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+
+.coming-soon button {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.coming-soon button:hover {
+  opacity: 0.92;
+}
