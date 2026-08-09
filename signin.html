@@ -1,60 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In – WebPath</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — WebAcademia</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <main class="auth-page">
+<div class="auth-shell">
 
-    <!-- ===== LEFT: brand / message panel ===== -->
-    <section class="auth-side">
-      <a href="index.html" class="auth-sidelogo">WAYPA</a>
-      <div class="auth-sideinner">
-        <h1 class="auth-sidetitle">Discover your ideal web development career path</h1>
-        <p class="auth-sidetext">A career preference system built for BSIT graduates in the Philippines.</p>
+  <!-- ============================= VISUAL SIDE ============================= -->
+  <div class="auth-visual">
+    <a href="index.html" class="auth-brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 18L3 12L9 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6L21 12L15 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      WebAcademia
+    </a>
+
+    <div class="auth-illustration">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="86" fill="rgba(255,255,255,0.08)"/>
+        <rect x="46" y="52" width="108" height="76" rx="8" fill="rgba(255,255,255,0.14)"/>
+        <rect x="46" y="52" width="108" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
+        <circle cx="55" cy="60" r="2.4" fill="#fff"/>
+        <circle cx="63" cy="60" r="2.4" fill="#fff"/>
+        <circle cx="71" cy="60" r="2.4" fill="#fff"/>
+        <rect x="58" y="80" width="60" height="6" rx="3" fill="rgba(255,255,255,0.5)"/>
+        <rect x="58" y="92" width="84" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+        <rect x="58" y="104" width="40" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+        <rect x="80" y="120" width="40" height="46" rx="4" fill="rgba(255,255,255,0.2)"/>
+        <path d="M92 120V112C92 105.4 96.7 100 104 100C111.3 100 116 105.4 116 112V120" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="100" cy="140" r="5" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="auth-copy">
+      <h2>Discover your ideal web development career path</h2>
+      <p>A career preference system built for BSIT students and graduates.</p>
+    </div>
+  </div>
+
+  <!-- ============================= FORM SIDE ============================= -->
+  <div class="auth-panel">
+    <div class="auth-form-wrap">
+      <h1>Welcome Back!</h1>
+      <p class="auth-sub">Sign in to continue your learning journey.</p>
+
+      <div class="form-banner error" id="formBanner"></div>
+
+      <form id="signinForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email">
+          <div class="field-error" id="emailError">Please enter a valid email address.</div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="password-toggle" data-target="password" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <div class="field-error" id="passwordError">Password is required.</div>
+        </div>
+
+        <div class="field-meta">
+          <a href="#" class="link-accent">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <div class="auth-switch">
+        Don't have an account? <a href="signup.html" class="link-accent">Sign Up</a>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- ===== RIGHT: sign in form ===== -->
-    <section class="auth-form-side">
-      <div class="auth-card">
-        <h2 class="auth-cardtitle">Welcome Back!</h2>
-        <p class="auth-cardsubtitle">Sign in to continue your learning journey.</p>
+</div>
 
-        <p class="auth-form-status" id="formStatus" role="status" aria-live="polite"></p>
-
-        <form id="signinForm" novalidate>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
-            <span class="field-error-msg" id="emailError"></span>
-          </div>
-
-          <div class="field">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" autocomplete="current-password" required>
-            <span class="field-error-msg" id="passwordError"></span>
-          </div>
-<div class="field-helper-row">
-            <a href="#">Forgot Password?</a>
-          </div>
-
-          <button type="submit" class="auth-submit">Sign In</button>
-
-          <p class="auth-switch">Don't have an account? <a href="signup.html">Sign Up</a></p>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <script src="auth.js"></script>
+<script src="auth.js"></script>
 </body>
 </html>
